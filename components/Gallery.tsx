@@ -1,14 +1,6 @@
+import Image from "next/image";
 import FadeIn from "./FadeIn";
 import { GALLERY } from "@/lib/menu-data";
-
-const GRADIENTS = [
-  "from-[#a8c48a] to-[#e4ecd6]",
-  "from-[#e9a8b8] to-[#f7e3e8]",
-  "from-[#cfe0b8] to-[#f7f4ec]",
-  "from-[#263a29] to-[#7a9a5b]",
-  "from-[#9db87f] to-[#d4c9a8]",
-  "from-[#e8ddc8] to-[#f6f1e7]",
-];
 
 export default function Gallery() {
   return (
@@ -30,16 +22,16 @@ export default function Gallery() {
         <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:gap-6">
           {GALLERY.map((g, i) => (
             <FadeIn key={g.label} delay={i * 60}>
-              <figure
-                className={`group relative aspect-square overflow-hidden rounded-2xl bg-gradient-to-br ${
-                  GRADIENTS[i % GRADIENTS.length]
-                } shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift`}
-              >
-                {/* placeholder sheen */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <span className="absolute right-3 top-3 rounded-full bg-white/70 px-2.5 py-1 text-[9px] font-semibold tracking-wider text-matcha-dark/70 opacity-0 transition-opacity duration-500 group-hover:opacity-0">
-                  PHOTO
-                </span>
+              <figure className="group relative aspect-square overflow-hidden rounded-2xl shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
+                <Image
+                  src={g.img}
+                  alt={g.label}
+                  fill
+                  sizes="(max-width: 640px) 50vw, 33vw"
+                  className="object-cover transition-transform duration-700 group-hover:scale-110"
+                />
+                {/* hover gradient */}
+                <div className="absolute inset-0 bg-gradient-to-t from-matcha-deep/60 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 <figcaption className="absolute inset-x-0 bottom-0 flex items-center justify-between p-4">
                   <span className="font-heading text-sm font-bold text-white drop-shadow-md">
                     {g.label}

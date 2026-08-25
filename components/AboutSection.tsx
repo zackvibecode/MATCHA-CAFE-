@@ -1,3 +1,4 @@
+import Image from "next/image";
 import FadeIn from "./FadeIn";
 
 export default function AboutSection() {
@@ -8,23 +9,17 @@ export default function AboutSection() {
         <FadeIn className="order-2 lg:order-1">
           <div className="relative">
             <div className="absolute -left-5 -top-5 h-full w-full rounded-3xl border-2 border-matcha/20" aria-hidden />
-            <div
-              role="img"
-              aria-label="Matcha preparation visual placeholder"
-              className="relative flex h-[26rem] flex-col items-center justify-center gap-5 overflow-hidden rounded-3xl bg-gradient-to-br from-matcha-pale via-cream to-beige shadow-soft"
-            >
-              {/* stylised whisk + bowl */}
-              <svg viewBox="0 0 120 120" className="h-36 w-36 text-matcha/70" fill="none" stroke="currentColor" strokeWidth="4" aria-hidden>
-                <path d="M30 78h60l-6 26H36z" strokeLinejoin="round" />
-                <ellipse cx="60" cy="78" rx="30" ry="8" />
-                <path d="M60 70V30M60 30l-24 34M60 30l24 34M60 38l-17 26M60 38l17 26" strokeLinecap="round" />
-              </svg>
-              <p className="font-heading text-xs font-bold tracking-[0.25em] text-matcha-dark/60">
+            <div className="relative h-[26rem] overflow-hidden rounded-3xl shadow-soft">
+              <Image
+                src="/images/matcha-whisk.jpg"
+                alt="Matcha preparation — whisking premium matcha"
+                fill
+                sizes="(max-width: 1024px) 100vw, 50vw"
+                className="object-cover"
+              />
+              <p className="absolute bottom-5 left-1/2 -translate-x-1/2 rounded-full bg-matcha-deep/70 px-5 py-2 font-heading text-xs font-bold tracking-[0.25em] text-cream backdrop-blur">
                 WHISKED WITH CARE
               </p>
-              <span className="absolute right-3 top-3 rounded-full bg-white/70 px-3 py-1 text-[10px] font-semibold tracking-wider text-matcha-dark/70">
-                PHOTO
-              </span>
             </div>
           </div>
         </FadeIn>

@@ -1,6 +1,7 @@
+import Image from "next/image";
 import FadeIn from "./FadeIn";
 
-/** Stylised iced matcha latte glass built from divs — easily replaced with a real photo later. */
+/** Hero visual — real matcha photo in premium rounded frame with floating leaves. */
 function HeroCup() {
   const leaves = [
     { cls: "left-[-3rem] top-6", size: 38, anim: "floaty 7s ease-in-out infinite" },
@@ -10,31 +11,23 @@ function HeroCup() {
   ];
   return (
     <div className="relative mx-auto w-64 sm:w-72 md:w-80" aria-hidden={true}>
-      {/* soft glow behind cup */}
+      {/* soft glow behind */}
       <div className="absolute inset-0 -z-10 scale-125 rounded-full bg-matcha/25 blur-3xl" />
 
-      {/* glass */}
-      <div className="relative h-[22rem] overflow-hidden rounded-b-[2.5rem] rounded-t-lg border-[3px] border-matcha-dark/15 bg-white/60 shadow-lift backdrop-blur-sm sm:h-[26rem]">
-        {/* milk gradient bottom */}
-        <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-[#b9cf9d] via-[#cfe0b8] to-transparent" />
-        {/* matcha layer top */}
-        <div className="absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-[#9ab97c] to-[#b9cf9d]/60" />
-        {/* swirl */}
-        <div className="absolute left-1/2 top-16 h-24 w-24 -translate-x-1/2 rounded-full border-[10px] border-white/40" />
-        {/* ice cubes */}
-        <div className="absolute left-8 top-24 h-12 w-12 rotate-12 rounded-lg bg-white/50 shadow-inner" />
-        <div className="absolute right-8 top-32 h-12 w-12 -rotate-6 rounded-lg bg-white/50 shadow-inner" />
-        <div className="absolute left-1/2 top-40 h-12 w-12 rotate-45 rounded-lg bg-white/40 shadow-inner" />
-        {/* condensation dots */}
-        <div className="absolute bottom-10 left-6 h-2 w-2 rounded-full bg-white/60" />
-        <div className="absolute bottom-16 right-8 h-3 w-3 rounded-full bg-white/50" />
-        <div className="absolute bottom-24 left-12 h-2 w-2 rounded-full bg-white/40" />
+      {/* photo card */}
+      <div className="relative h-[22rem] overflow-hidden rounded-[2.5rem] border-[3px] border-white/60 shadow-lift sm:h-[26rem]">
+        <Image
+          src="/images/hero-matcha.jpg"
+          alt="Iced matcha latte — MORI MATCHA signature"
+          fill
+          priority
+          sizes="(max-width: 768px) 80vw, 40vw"
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-matcha-deep/20 to-transparent" />
       </div>
 
-      {/* straw */}
-      <div className="absolute -top-10 right-14 h-[26rem] w-4 origin-bottom rotate-[8deg] rounded-full bg-gradient-to-b from-beige to-matcha-light shadow-soft sm:h-[30rem]" />
-
-      {/* floating leaves around cup */}
+      {/* floating leaves around */}
       {leaves.map((lf, i) => (
         <svg
           key={i}

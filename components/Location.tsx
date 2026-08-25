@@ -2,7 +2,7 @@ import FadeIn from "./FadeIn";
 
 const MAPS_URL =
   "https://www.google.com/maps/search/?api=1&query=MORI+MATCHA+Kuala+Lumpur";
-const WA_URL = "https://wa.me/60122879202";
+const WA_URL = "https://wa.me/60125001601";
 
 export default function Location() {
   return (

@@ -3,6 +3,7 @@ export type MenuItem = {
   price: string;
   desc?: string;
   tag?: string;
+  img?: string;
 };
 
 export type MenuCategory = "MATCHA" | "COFFEE" | "DESSERT";
@@ -14,19 +15,22 @@ export const BEST_SELLERS: (MenuItem & { id: string })[] = [
     desc: "Smooth ceremonial-style matcha with fresh milk.",
     price: "RM12.90",
     tag: "Best Seller",
+    img: "/images/matcha-latte.jpg",
   },
   {
     id: "strawberry-latte",
     name: "Strawberry Matcha Latte",
     desc: "Fresh strawberry puree layered with creamy matcha.",
     price: "RM15.90",
-    tag: "Crowd Favourite",
+    tag: "Fan Favourite",
+    img: "/images/strawberry-matcha.jpg",
   },
   {
     id: "matcha-cloud",
     name: "Matcha Cloud",
     desc: "Premium matcha topped with soft creamy foam.",
     price: "RM14.90",
+    img: "/images/matcha-cloud.jpg",
   },
   {
     id: "dirty-matcha",
@@ -34,18 +38,21 @@ export const BEST_SELLERS: (MenuItem & { id: string })[] = [
     desc: "Matcha latte finished with a shot of espresso.",
     price: "RM15.90",
     tag: "Must Try",
+    img: "/images/dirty-matcha.jpg",
   },
   {
     id: "coconut-matcha",
     name: "Coconut Matcha",
     desc: "Refreshing matcha mixed with coconut milk.",
     price: "RM14.90",
+    img: "/images/coconut-matcha.jpg",
   },
   {
     id: "yuzu-sparkling",
     name: "Matcha Yuzu Sparkling",
     desc: "Refreshing yuzu soda with premium matcha.",
     price: "RM13.90",
+    img: "/images/yuzu-sparkling.jpg",
   },
 ];
 
@@ -112,10 +119,10 @@ export const TESTIMONIALS = [
 ] as const;
 
 export const GALLERY = [
-  { label: "Matcha Latte", cat: "Drinks" },
-  { label: "Strawberry Matcha", cat: "Drinks" },
-  { label: "Matcha Dessert", cat: "Desserts" },
-  { label: "Cafe Interior", cat: "Space" },
-  { label: "Matcha Preparation", cat: "Craft" },
-  { label: "Good Moments", cat: "People" },
+  { label: "Matcha Latte", cat: "Drinks", img: "/images/gallery-1.jpg" },
+  { label: "Strawberry Matcha", cat: "Drinks", img: "/images/gallery-2.jpg" },
+  { label: "Matcha Dessert", cat: "Desserts", img: "/images/gallery-3.jpg" },
+  { label: "Cafe Interior", cat: "Space", img: "/images/gallery-4.jpg" },
+  { label: "Matcha Preparation", cat: "Craft", img: "/images/matcha-whisk.jpg" },
+  { label: "Good Moments", cat: "People", img: "/images/gallery-6.jpg" },
 ] as const;
