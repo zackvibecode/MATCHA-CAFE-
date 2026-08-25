@@ -15,8 +15,8 @@ export default function CategoryTabs() {
       className="relative overflow-hidden bg-matcha-deep py-20 md:py-28"
     >
       {/* subtle texture glows */}
-      <div className="pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-matcha/20 blur-3xl" aria-hidden />
-      <div className="pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-matcha/10 blur-3xl" aria-hidden />
+      <div className="parallax-slow pointer-events-none absolute -left-24 top-0 h-96 w-96 rounded-full bg-matcha/20 blur-3xl" data-speed="0.12" aria-hidden />
+      <div className="parallax-slow pointer-events-none absolute -right-32 bottom-0 h-96 w-96 rounded-full bg-matcha/10 blur-3xl" data-speed="-0.08" aria-hidden />
 
       <div className="relative mx-auto max-w-5xl px-5 sm:px-8">
         <FadeIn className="mx-auto max-w-2xl text-center">

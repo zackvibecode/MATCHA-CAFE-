@@ -16,7 +16,7 @@ export default function Testimonials() {
 
         <div className="mt-14 grid gap-6 md:grid-cols-3">
           {TESTIMONIALS.map((t, i) => (
-            <FadeIn key={t.name} delay={i * 90}>
+            <FadeIn key={t.name} delay={i * 90} variant={i === 1 ? "up" : i === 0 ? "left" : "right"}>
               <blockquote className="flex h-full flex-col rounded-3xl bg-white p-8 shadow-soft transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lift">
                 <div className="flex gap-1 text-matcha" aria-label="5 star rating">
                   {Array.from({ length: 5 }).map((_, s) => (

@@ -8,7 +8,7 @@ export default function CTA() {
       <div className="pointer-events-none absolute -right-24 bottom-10 h-80 w-80 rounded-full bg-matcha/15 blur-3xl" aria-hidden />
 
       <div className="relative mx-auto max-w-3xl px-5 text-center sm:px-8">
-        <FadeIn>
+        <FadeIn variant="blur">
           <h2 className="font-heading text-3xl font-extrabold tracking-tight text-cream sm:text-5xl">
             Your Matcha Break
             <br />

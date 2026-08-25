@@ -6,7 +6,7 @@ export default function BestSellers() {
   return (
     <section id="best-sellers" className="bg-cream py-20 md:py-28">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <FadeIn className="mx-auto max-w-2xl text-center">
+        <FadeIn variant="scale" className="mx-auto max-w-2xl text-center">
           <p className="font-heading text-xs font-bold tracking-[0.25em] text-matcha">
             BEST SELLERS
           </p>
@@ -20,7 +20,7 @@ export default function BestSellers() {
 
         <div className="mt-14 grid gap-7 sm:grid-cols-2 lg:grid-cols-3">
           {BEST_SELLERS.map((item, i) => (
-            <FadeIn key={item.id} delay={i * 70}>
+            <FadeIn key={item.id} delay={i * 70} variant="tilt">
               <article className="group h-full rounded-3xl border border-matcha/10 bg-white p-4 shadow-soft transition-all duration-300 hover:-translate-y-2 hover:shadow-lift">
                 <div className="relative">
                   <div className="relative h-48 overflow-hidden rounded-2xl">

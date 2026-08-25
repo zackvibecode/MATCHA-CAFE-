@@ -48,26 +48,104 @@ body {
   color: #fff;
 }
 
-/* Reveal-on-scroll (driven by <FadeIn/>) */
+/* ═══════════════════════════════════════════════════
+   SCROLL REVEAL SYSTEM — driven by <FadeIn/>
+   Variants: up (default), left, right, scale, blur, none
+   ═══════════════════════════════════════════════════ */
+
 .reveal {
+  --rv-x: 0px;
+  --rv-y: 28px;
+  --rv-scale: 1;
+  --rv-blur: 0px;
+  --rv-rot: 0deg;
   opacity: 0;
-  transform: translateY(28px);
+  transform: translate3d(var(--rv-x), var(--rv-y), 0) scale(var(--rv-scale))
+    rotate(var(--rv-rot));
+  filter: blur(var(--rv-blur));
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform, filter;
+}
+
+.reveal[data-variant="left"] {
+  --rv-x: -44px;
+  --rv-y: 0px;
+}
+.reveal[data-variant="right"] {
+  --rv-x: 44px;
+  --rv-y: 0px;
+}
+.reveal[data-variant="scale"] {
+  --rv-y: 0px;
+  --rv-scale: 0.92;
+}
+.reveal[data-variant="blur"] {
+  --rv-y: 12px;
+  --rv-blur: 10px;
+}
+.reveal[data-variant="tilt"] {
+  --rv-y: 34px;
+  --rv-rot: -2.5deg;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  filter: blur(0);
+}
+
+/* Stagger helper — anak-anak masuk berturut-turut */
+.reveal-stagger > * {
+  opacity: 0;
+  transform: translateY(24px);
   transition:
     opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.reveal.is-visible {
+.reveal-stagger.is-visible > * {
   opacity: 1;
   transform: translateY(0);
+}
+.reveal-stagger.is-visible > *:nth-child(1) { transition-delay: 0ms; }
+.reveal-stagger.is-visible > *:nth-child(2) { transition-delay: 90ms; }
+.reveal-stagger.is-visible > *:nth-child(3) { transition-delay: 180ms; }
+.reveal-stagger.is-visible > *:nth-child(4) { transition-delay: 270ms; }
+.reveal-stagger.is-visible > *:nth-child(5) { transition-delay: 360ms; }
+.reveal-stagger.is-visible > *:nth-child(6) { transition-delay: 450ms; }
+
+/* Scroll progress bar (navbar bawah) */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--color-matcha), var(--color-matcha-light));
+  z-index: 60;
+  transition: width 0.08s linear;
+}
+
+/* Parallax layer — bergerak perlahan ikut scroll */
+.parallax-slow {
+  will-change: transform;
+  transition: transform 0.1s linear;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .reveal {
-    opacity: 1;
-    transform: none;
-    transition: none;
+  .reveal,
+  .reveal-stagger > * {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .scroll-progress {
+    display: none;
   }
 }

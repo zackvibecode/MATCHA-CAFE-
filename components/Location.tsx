@@ -10,7 +10,7 @@ export default function Location() {
       <div className="mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         {/* Info */}
         <div>
-          <FadeIn>
+          <FadeIn variant="left">
             <p className="font-heading text-xs font-bold tracking-[0.25em] text-matcha">
               FIND US
             </p>
@@ -92,7 +92,7 @@ export default function Location() {
         </div>
 
         {/* Map placeholder */}
-        <FadeIn delay={120}>
+        <FadeIn delay={120} variant="right">
           <div
             role="img"
             aria-label="Map to MORI MATCHA placeholder"

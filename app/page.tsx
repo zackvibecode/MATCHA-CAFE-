@@ -10,10 +10,12 @@ import Location from "@/components/Location";
 import CTA from "@/components/CTA";
 import Footer from "@/components/Footer";
 import FloatingButtons from "@/components/FloatingButtons";
+import ScrollFX from "@/components/ScrollFX";
 
 export default function Home() {
   return (
     <>
+      <ScrollFX />
       <Navbar />
       <main>
         <Hero />

@@ -58,8 +58,8 @@ export default function Hero() {
       className="relative overflow-hidden bg-gradient-to-b from-cream via-matcha-pale/60 to-cream pt-28 pb-16 md:pt-36 md:pb-24"
     >
       {/* ambient bg shapes */}
-      <div className="pointer-events-none absolute -left-32 top-24 h-72 w-72 rounded-full bg-matcha/10 blur-3xl" aria-hidden={true} />
-      <div className="pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-beige/70 blur-3xl" aria-hidden={true} />
+      <div className="parallax-slow pointer-events-none absolute -left-32 top-24 h-72 w-72 rounded-full bg-matcha/10 blur-3xl" data-speed="0.15" aria-hidden={true} />
+      <div className="parallax-slow pointer-events-none absolute -right-24 bottom-0 h-80 w-80 rounded-full bg-beige/70 blur-3xl" data-speed="-0.1" aria-hidden={true} />
 
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2">
         {/* Copy */}

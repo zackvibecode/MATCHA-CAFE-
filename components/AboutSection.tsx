@@ -6,7 +6,7 @@ export default function AboutSection() {
     <section id="about" className="bg-cream py-20 md:py-28">
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-2 lg:gap-20">
         {/* Visual — matcha preparation placeholder */}
-        <FadeIn className="order-2 lg:order-1">
+        <FadeIn variant="left" className="order-2 lg:order-1">
           <div className="relative">
             <div className="absolute -left-5 -top-5 h-full w-full rounded-3xl border-2 border-matcha/20" aria-hidden />
             <div className="relative h-[26rem] overflow-hidden rounded-3xl shadow-soft">
@@ -26,7 +26,7 @@ export default function AboutSection() {
 
         {/* Copy */}
         <div className="order-1 lg:order-2">
-          <FadeIn>
+          <FadeIn variant="right">
             <p className="font-heading text-xs font-bold tracking-[0.25em] text-matcha">
               OUR STORY
             </p>
@@ -34,7 +34,7 @@ export default function AboutSection() {
               Matcha Made With Intention
             </h2>
           </FadeIn>
-          <FadeIn delay={100}>
+          <FadeIn delay={100} variant="right">
             <div className="mt-6 space-y-5 leading-relaxed text-ink/70">
               <p>
                 At MORI MATCHA, we believe good drinks should be simple,
@@ -51,7 +51,7 @@ export default function AboutSection() {
               </p>
             </div>
           </FadeIn>
-          <FadeIn delay={180}>
+          <FadeIn delay={180} variant="blur">
             <div className="mt-8 flex flex-wrap gap-3">
               {["Simple", "Balanced", "Quality"].map((chip) => (
                 <span

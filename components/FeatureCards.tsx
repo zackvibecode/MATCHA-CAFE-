@@ -32,7 +32,7 @@ export default function FeatureCards() {
 
         <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {FEATURES.map((f, i) => (
-            <FadeIn key={f.title} delay={i * 80}>
+            <FadeIn key={f.title} delay={i * 80} variant="scale">
               <div className="group h-full rounded-3xl bg-white p-7 text-center shadow-soft transition-all duration-300 hover:-translate-y-2 hover:shadow-lift">
                 <span className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-matcha-pale text-matcha-dark transition-colors duration-300 group-hover:bg-matcha group-hover:text-white">
                   <svg

@@ -21,7 +21,7 @@ export default function Gallery() {
 
         <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:gap-6">
           {GALLERY.map((g, i) => (
-            <FadeIn key={g.label} delay={i * 60}>
+            <FadeIn key={g.label} delay={i * 60} variant="tilt">
               <figure className="group relative aspect-square overflow-hidden rounded-2xl shadow-soft transition-all duration-500 hover:-translate-y-1.5 hover:shadow-lift">
                 <Image
                   src={g.img}
